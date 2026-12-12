@@ -22,17 +22,17 @@
     <openblas.version>[0.3.34-1.5.14,1.0.0)</openblas.version>
     <arpack.version>[3.9.1-1.5.14,4.0.0)</arpack.version>
     <!-- Ignore some unaccessible JDK imports in order to make SMILE work in openHAB -->
-    <bnd.importpackage>org.apache.arrow.*;resolution:=optional,org.apache.avro;resolution:=optional,org.apache.avro.*;resolution:=optional,org.apache.hadoop.*;resolution:=optional,org.apache.parquet.*;resolution:=optional,org.apache.maven.*;resolution:=optional,com.sun.*;resolution:=optional,jdk.*;resolution:=optional,sun.*;resolution:=optional</bnd.importpackage>
+    <bnd.importpackage>org.apache.arrow.*;resolution:=optional,org.apache.avro;resolution:=optional,org.apache.avro.*;resolution:=optional,org.apache.hadoop.*;resolution:=optional,org.apache.parquet.*;resolution:=optional,org.apache.maven.*;resolution:=optional,com.sun.*;resolution:=optional,jdk.*;resolution:=optional,sun.*;resolution:=optional,org.jspecify.annotations;resolution:=optional</bnd.importpackage>
   </properties>
 
   <dependencies>
-    <!--<dependency>
+    <dependency>
       <groupId>com.google.code.gson</groupId>
       <artifactId>gson</artifactId>
-      <version>[2.13.2,3.0.0)</version>
-      <scope>compile</scope>
+      <version>${gson.version}</version>
+      <scope>provided</scope>
     </dependency>
-    <dependency>
+    <!--<dependency>
       <groupId>com.fasterxml.jackson.dataformat</groupId>
       <artifactId>jackson-dataformat-xml</artifactId>
       <version>[2.22.4,3.0.0)</version>
@@ -130,6 +130,18 @@
       <artifactId>ortools-java</artifactId>
       <version>[9.15.6755,10.0.0)</version>
       <scope>compile</scope>
+      <exclusions>
+        <!-- OR-Tools' test classes reference Truth, which this add-on does not use. -->
+        <!-- The add-on uses the linear solver, not the MathOpt helpers needing protobuf util. -->
+        <exclusion>
+          <groupId>com.google.protobuf</groupId>
+          <artifactId>protobuf-java-util</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>com.google.truth</groupId>
+          <artifactId>truth</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
     <dependency>
       <groupId>com.google.ortools</groupId>
@@ -227,7 +239,8 @@
               <excludeTransitive>true</excludeTransitive>
               <excludeClassifiers>linux-x86_64,linux-arm64</excludeClassifiers>
               <excludeArtifactIds>ortools-linux-x86-64,ortools-linux-aarch64</excludeArtifactIds>
-              <excludes>**/module-info.class,org/slf4j/**,META-INF/maven/**</excludes>
+              <!-- This add-on uses the linear solver, not OR-Tools' MathOpt API. -->
+              <excludes>**/module-info.class,org/slf4j/**,META-INF/maven/**,com/google/ortools/mathopt/**,com/google/ortools/util/ProtoDurationConversion.class</excludes>
               <outputDirectory>${project.build.directory}/classes</outputDirectory>
             </configuration>
           </execution>
