@@ -26,13 +26,13 @@
   </properties>
 
   <dependencies>
-    <!--<dependency>
+    <dependency>
       <groupId>com.google.code.gson</groupId>
       <artifactId>gson</artifactId>
-      <version>[2.13.2,3.0.0)</version>
-      <scope>compile</scope>
+      <version>${gson.version}</version>
+      <scope>provided</scope>
     </dependency>
-    <dependency>
+    <!--<dependency>
       <groupId>com.fasterxml.jackson.dataformat</groupId>
       <artifactId>jackson-dataformat-xml</artifactId>
       <version>[2.22.4,3.0.0)</version>
@@ -130,6 +130,12 @@
       <artifactId>ortools-java</artifactId>
       <version>[9.15.6755,10.0.0)</version>
       <scope>compile</scope>
+      <exclusions>
+        <exclusion>
+          <groupId>com.google.protobuf</groupId>
+          <artifactId>protobuf-java-util</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
     <dependency>
       <groupId>com.google.ortools</groupId>
